@@ -130,7 +130,7 @@ async function enrichTikTok(user, v) {
    timelapse. For posts that feed the Paintings section we look for a
    better picture of the finished piece:
      videos     → a frame from the very end (where the piece is done)
-     slideshows → the photo slides themselves (slide 2 is usually the art)
+     slideshows → the photo slides themselves (the last slide is used as the art)
    Result: post.art (+ post.slides). Set "artLocked": true on a post in
    social/feed.json and put your own path in "art" to override.          */
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
@@ -189,7 +189,8 @@ async function findArt(p) {
     for (const [i, u] of slides.entries()) {
       try { p.slides.push(await download(u, `${MEDIA}/tiktok/${p.id}-${i + 1}.jpg`)); } catch (e) { errors.push(`slide ${i + 1}: ${e.message}`); }
     }
-    if (p.slides.length) { p.art = p.slides[p.slides.length > 1 ? 1 : 0]; log(`  slides ${p.id}: ${p.slides.length}`); }
+    // the last slide is the newest / finished stage (slide 1 is often a "swipe left" title card)
+    if (p.slides.length) { p.art = p.slides[p.slides.length - 1]; log(`  slides ${p.id}: ${p.slides.length}`); }
   } else {
     if (page) { try { p.art = await videoFromPage(p, page.item, page.cookies); } catch (e) { errors.push(`video: ${e.message}`); } }
     if (!p.art) { try { p.art = await videoFromYtdlp(p); } catch (e) { errors.push(`yt-dlp: ${String(e.stderr || e.message).trim().split("\n").at(-1).slice(0, 120)}`); } }

@@ -44,7 +44,8 @@
         "assets/social/tiktok/7712294361458953480-4.jpg",
         "assets/social/tiktok/7712294361458953480-5.jpg"
       ],
-      "art": "assets/social/tiktok/7712294361458953480-2.jpg"
+      "art": "assets/social/tiktok/7712294361458953480-5.jpg",
+      "artLocked": true
     },
     {
       "platform": "instagram",
