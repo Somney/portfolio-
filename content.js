@@ -151,6 +151,7 @@ export default {
   workMoves: {
     "18184795849418313": { 5: "paintings", 6: "paintings" },   // PART 4 sketchbook dump
     "18107912630336717": { 8: "paintings", 11: "paintings" },  // PART 3 sketchbook dump
+    "7718176444249132296": { 2: "drawings", 3: "drawings", 4: "drawings", 5: "drawings" },   // TikTok sketchbook dump (slide 6 is the digital one)
   },
   workSkip: { tags: ["sketchbook", "acrylicmarker", "acrylicmarkers", "sketchbookdump"],
               unless: ["canvas", "acrylicpainting", "artbattle", "procreate", "digitalart", "scrawlvember", "inktober"] },

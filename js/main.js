@@ -213,8 +213,9 @@ function workPieces(w) {
     const mv = moves[p.id] || {}, home = workOf.get(p) === w.id;
     const k = keyOf(p); if (home && seen.has(k)) continue; if (home) seen.add(k);
     const pc = postPiece(p), n = pc.images.length;
-    const card = (src, i) => ({ ...pc, image: src, images: [src], meta: `${pc.meta} · ${i + 1}/${n}` });
-    if (!home) { pc.images.forEach((src, i) => mv[i + 1] === w.id && out.push(card(src, i))); continue; }
+    const card = (src, i, of = n) => ({ ...pc, image: src, images: [src], meta: `${pc.meta} · ${i + 1}/${of}` });
+    // moved photos: a TikTok slideshow counts its slides, an Instagram post its photos
+    if (!home) { const srcs = p.slides?.length ? p.slides : pc.images; srcs.forEach((src, i) => mv[i + 1] === w.id && out.push(card(src, i, srcs.length))); continue; }
     // expandYears: in these years, every photo of a multi-photo post gets its own card
     if ((w.expandAll || (w.expandYears || []).includes(pc.date.slice(0, 4))) && n > 1)
       pc.images.forEach((src, i) => !mv[i + 1] && out.push(card(src, i)));
