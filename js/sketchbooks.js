@@ -136,7 +136,8 @@ export function initShelf({ books, theme, canvas, label, onOpen }) {
   sun.position.set(-4, 10, 6); sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
   Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: 1, far: 30 });
-  sun.shadow.radius = 6; sun.shadow.bias = -0.0005;
+  // normalBias: thin covers (Sketchbook 03) otherwise shade themselves out on phone GPUs
+  sun.shadow.radius = 6; sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.02;
   scene.add(sun);
 
   // cutting-mat desk: neon with an ink grid (two-tone)
@@ -166,7 +167,10 @@ export function initShelf({ books, theme, canvas, label, onOpen }) {
   const items = books.map((b, i) => {
     const r = seeded(b.id);
     const thick = bookThick(b);
-    const coverMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 });
+    // start with a drawn stand-in, so the material is built with a picture from the first frame
+    // and the photo just swaps in (some phones otherwise skipped the cover until it was touched)
+    const stand = prep(new THREE.CanvasTexture(placeholderCanvas("cover", b.id, b.title, b.color, 256, 352)));
+    const coverMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6, map: stand });
     const backMat = new THREE.MeshStandardMaterial({ color: b.color, roughness: 0.6 });
     const edge = new THREE.MeshStandardMaterial({ map: edgeTex, roughness: 0.9 });
     const spine = new THREE.MeshStandardMaterial({ color: shade(b.color, 0.75), roughness: 0.5 });
@@ -186,7 +190,7 @@ export function initShelf({ books, theme, canvas, label, onOpen }) {
     mesh.position.y = thick / 2;
     const p = bookPaths(b);
     loadTex(p.cover, () => placeholderCanvas("cover", b.id, b.title, b.color, 512, 704)).then((t) => {
-      coverMat.map = t; coverMat.needsUpdate = true;
+      coverMat.map = t; t.needsUpdate = true; stand.dispose();
       const img = t.image; if (img?.width && !it.fixedSize) { it.h = clamp(img.height / img.width, 0.6, 1.8); mesh.scale.z = it.h; layout(); }
     });
     loadTex(p.back, () => placeholderCanvas("cover", b.id + "back", "", b.color, 256, 352)).then((t) => {

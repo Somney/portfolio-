@@ -2,17 +2,17 @@
    Styles. Colours come from content.js (theme) via CSS variables, so you
    normally don't need to touch this file. Fonts are set in :root below.
    ========================================================================== */
-@font-face { font-family: "Newsreader"; src: url("../assets/fonts/newsreader-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Newsreader"; src: url("../assets/fonts/newsreader-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Newsreader"; src: url("../assets/fonts/newsreader-latin-600-normal.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("../assets/fonts/geist-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("../assets/fonts/geist-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("../assets/fonts/geist-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
 :root {
   --ink: #0d0d0d;
   --paper: #f6f3ec;
   --c0: #c6ff00; --c1: #ff3ea5; --c2: #00e0ff; --c3: #ff8a00; --c4: #a77bff;
   /* techno / Y2K cyber type, served from assets/fonts (no Google request) */
-  /* one plain serif for everything that isn't a framed title: flat, Times-like, a touch heavy but thin-stroked */
-  --display: "Newsreader", "Times New Roman", Times, serif;
-  --body: "Newsreader", "Times New Roman", Times, serif;
+  /* one clean modern sans for everything that isn't a framed title (Geist, OFL) */
+  --display: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --body: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --chrome: linear-gradient(135deg, #fff 0%, #cfd3da 30%, #fdfdfd 50%, #a9aeb7 70%, #f2f2f2 100%);
   /* matte white plastic, like an iPod's front */
   --plastic: linear-gradient(180deg, #fdfdfb 0%, #f3f2ee 55%, #e9e8e3 100%);
@@ -22,7 +22,7 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0; background: var(--ink); color: var(--ink);
-  font-family: var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  font-family: var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; letter-spacing: -.005em;
 }
 body.no-scroll { overflow: hidden; }
 button { font: inherit; color: inherit; cursor: pointer; }
